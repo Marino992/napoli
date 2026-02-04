@@ -322,52 +322,7 @@
 
         updateFragments();
     </script>
-    <script type="module">
-    import * as THREE from 'three';
-
-    // --- SCRIPT AGGIUNTIVO: COMPARSA SCRITTA FORZA MILAN ---
-
-    const milanInstruction = document.createElement('div');
-    milanInstruction.id = 'milan-message';
-    milanInstruction.textContent = 'FORZA NAPOLI';
-    Object.assign(milanInstruction.style, {
-        position: 'absolute',
-        top: '50%',
-        left: '50%',
-        transform: 'translate(-50%, -50%)',
-        fontSize: '100px',
-        fontWeight: 'bold',
-        color: '#111E3D', // Rosso Milan
-        webkitTextStroke: '3px black', // Bordo nero per la scritta
-        textStroke: '3px black',
-        letterSpacing: '10px',
-        opacity: '0', // Inizialmente invisibile
-        transition: 'opacity 1s ease-in-out', // Animazione di dissolvenza
-        zIndex: '100', // Assicurati che sia sopra tutto
-        pointerEvents: 'none', // Non interferisce con gli eventi del mouse/touch
-        fontFamily: 'Impact, sans-serif', // Un font che dia impatto
-        textShadow: '0 0 20px rgba(17, 30, 61, 0.8), 0 0 40px rgba(255, 255, 255, 0.3)' 
-    });
-    document.body.appendChild(milanInstruction);
-
-    let milanMessageShown = false; // Flag per assicurarsi che appaia una sola volta per esplosione
-
-    // Monitoraggio dell'esplosione per attivare la scritta "Forza Milan"
-    setInterval(() => {
-        const napoliMesh = window.scene?.children.find(c => c.type === "Mesh" && c.geometry.type === "CircleGeometry" && c.userData.exploded);
-        
-        // Se il Napoli è esploso e la scritta non è ancora stata mostrata
-        if (napoliMesh && napoliMesh.visible === false && !milanMessageShown) {
-            milanInstruction.style.opacity = '1'; // Rendi la scritta visibile
-            milanMessageShown = true; // Imposta il flag a true
-        } 
-        // Se il Napoli è tornato visibile e la scritta era già apparsa, non fare nulla (rimane)
-        // Se si volesse farla sparire al ritorno del Napoli, basterebbe aggiungere:
-        // else if (napoliMesh && napoliMesh.visible === true && milanMessageShown) {
-        //     milanInstruction.style.opacity = '0';
-        //     milanMessageShown = false; // Reset per la prossima esplosione
-        // }
-    }, 100); // Controlla ogni 100ms
-</script>
+ 
    </body>
 </html>
+
